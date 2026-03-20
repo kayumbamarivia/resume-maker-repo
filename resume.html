@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAYUMBA Jean Marie Vianney - Resume</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding-top: 80px;
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .btn-upload {
+            background-color: #666;
+            color: white;
+        }
+
+        .btn-upload:hover {
+            background-color: #555;
+        }
+
+        .btn-download {
+            background-color: #1a3a52;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background-color: #0f2538;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .header-content h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .header-content .tagline {
+            font-size: 14px;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .personal-statement {
+            font-style: italic;
+            font-size: 13px;
+            margin-top: 10px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item strong {
+            min-width: 60px;
+        }
+
+        .portfolio-link {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .portfolio-link:hover {
+            color: #a0d2ff;
+            border-bottom-color: #a0d2ff;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background-color: #1a3a52;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0066cc;
+        }
+
+        /* Profile Section */
+        .profile-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .highlight-quote {
+            background-color: #f0f7ff;
+            border-left: 4px solid #1a3a52;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #1a3a52;
+            font-size: 14px;
+        }
+
+        /* Experience */
+        .job-entry {
+            margin-bottom: 25px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1a3a52;
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .job-dates {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .job-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .job-description ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .job-description li {
+            margin-bottom: 5px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skill-category {
+            margin-bottom: 15px;
+        }
+
+        .skill-category h4 {
+            color: #1a3a52;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: #e8f0f7;
+            color: #1a3a52;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .project-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 3px solid #1a3a52;
+        }
+
+        .project-name {
+            font-weight: 600;
+            color: #1a3a52;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Education */
+        .education-entry {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .education-entry:last-child {
+            border-bottom: none;
+        }
+
+        .school-name {
+            font-weight: 600;
+            color: #1a3a52;
+            font-size: 14px;
+        }
+
+        .program {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .achievement {
+            font-size: 12px;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        /* Languages */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .language-item {
+            margin-bottom: 15px;
+        }
+
+        .language-name {
+            font-weight: 600;
+            color: #1a3a52;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .proficiency-bar {
+            background-color: #e0e0e0;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .proficiency-fill {
+            background-color: #1a3a52;
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .proficiency-level {
+            font-size: 11px;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        /* Activities Section */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .activity-category {
+            margin-bottom: 20px;
+        }
+
+        .activity-category h4 {
+            color: #1a3a52;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .activity-list {
+            list-style-type: none;
+        }
+
+        .activity-list li {
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #555;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .activity-list li:before {
+            content: "•";
+            color: #1a3a52;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Certifications */
+        .certification-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .certification-item:last-child {
+            border-bottom: none;
+        }
+
+        .certification-name {
+            font-weight: 600;
+            color: #1a3a52;
+            font-size: 14px;
+        }
+
+        .certification-issuer {
+            font-size: 13px;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .certification-date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+            }
+
+            .controls {
+                flex-direction: column;
+                width: calc(100% - 40px);
+                left: 20px;
+                right: auto;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .skills-grid,
+            .languages-grid,
+            .activities-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                padding-top: 0;
+            }
+
+            .controls {
+                display: none;
+            }
+            
+            .portfolio-link {
+                color: #1a3a52;
+                text-decoration: none;
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Control Buttons -->
+    <div class="controls">
+        <button class="btn btn-upload" onclick="document.getElementById('imageInput').click()">📷 Upload Photo</button>
+        <button class="btn btn-download" onclick="downloadPDF()">📥 Download PDF</button>
+    </div>
+
+    <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)">
+
+    <div class="container" id="resumeContainer">
+        <!-- Header -->
+        <div class="header">
+            <img id="profilePhoto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='30' r='20' fill='%23ccc'/%3E%3Cellipse cx='50' cy='70' rx='30' ry='25' fill='%23ccc'/%3E%3C/svg%3E" alt="Profile Photo" class="profile-img">
+            <div class="header-content">
+                <h1>KAYUMBA Jean Marie Vianney</h1>
+                <p class="tagline">Visionary Software Developer & Community Leader</p>
+                <p class="personal-statement">Using technology as a force for positive change. Combining technical brilliance, leadership, and compassion to solve real-world problems and empower others.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 0703265569
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong> kayumbaj88@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <strong>Location:</strong> Rwanda
+                    </div>
+                    <div class="contact-item">
+                        <strong>Status:</strong> College Applicant
+                    </div>
+                    <div class="contact-item">
+                        <strong>Portfolio:</strong> 
+                        <a href="https://kayumba-jean-marie-vianney-portifolio.onrender.com/" class="portfolio-link" target="_blank">Visit My Portfolio</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Availability:</strong> Upon request
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Profile -->
+            <div class="section">
+                <div class="section-title">Personal Profile</div>
+                <p class="profile-text">
+                    I'm a passionate software developer, innovator, and community leader dedicated to using technology to create meaningful impact. From a young age, I've pursued excellence with determination.
+                </p>
+                <div class="highlight-quote">
+                    "Excellence is not measured by competition, but by the courage to become your best self and to use that greatness to serve others."
+                </div>
+                <p class="profile-text">
+                    With a strong foundation in STEM, innovation, and leadership, I aspire to become a global tech innovator, designing intelligent systems that improve lives, inspire hope, and advance humanity.
+                </p>
+            </div>
+
+            <!-- Experience -->
+            <div class="section">
+                <div class="section-title">Professional Experience</div>
+                <div class="job-entry">
+                    <div class="job-header">
+                        <span class="job-title">Web Developer</span>
+                        <span class="job-dates">01/2024 - 11/2024</span>
+                    </div>
+                    <p class="job-company">Umuryango Foundation, Huye, Rwanda</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>Designed and implemented technical assessments to validate creation of user-friendly interface.</li>
+                            <li>Contributed to back-end and experience and collaborated on APIs.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="job-entry">
+                    <div class="job-header">
+                        <span class="job-title">Project Lead & Innovator</span>
+                        <span class="job-dates">2025 - Present</span>
+                    </div>
+                    <p class="job-company">Rwanda Information Society Authority (RISA)</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>Successfully led a key project admired by supervisor, demonstrating innovation, teamwork, and responsibility.</li>
+                            <li>Applied technical skills to solve real-world challenges in the Rwandan context.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="section">
+                <div class="section-title">Notable Projects</div>
+                <div class="projects-grid">
+                    <div class="project-item">
+                        <div class="project-name">🕓 SNOF</div>
+                        <div class="project-description">Schedule Notify and Feedback system designed to streamline communication and task management.</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">🏥 Tugendane</div>
+                        <div class="project-description">Digital health system eliminating paper-based records to improve healthcare efficiency.</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">📚 Liblio</div>
+                        <div class="project-description">A smart e-library for modern learning with intuitive user experience.</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">🚨 Thread of Hope</div>
+                        <div class="project-description">Emergency response and accident prevention system for community safety.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills & Expertise -->
+            <div class="section">
+                <div class="section-title">Technical Expertise</div>
+                <div class="skills-grid">
+                    <div>
+                        <div class="skill-category">
+                            <h4>Core Technical Domains</h4>
+                            <div class="skill-list">
+                                <span class="skill-tag">Applied Mathematics</span>
+                                <span class="skill-tag">Physics</span>
+                                <span class="skill-tag">Software Engineering</span>
+                                <span class="skill-tag">Machine Learning</span>
+                                <span class="skill-tag">Intelligent Robotics</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Frontend Development</h4>
+                            <div class="skill-list">
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Next.js</span>
+                                <span class="skill-tag">HTML/CSS</span>
+                                <span class="skill-tag">Angular</span>
+                                <span class="skill-tag">Pyscripts</span>
+                                 <span class="skill-tag">DevOPs: Github, Docker & K8S</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="skill-category">
+                            <h4>Backend & Languages</h4>
+                            <div class="skill-list">
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Java</span>
+                                <span class="skill-tag">Springboot</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">PHP</span>
+                                <span class="skill-tag">C/C++</span>
+                                <span class="skill-tag">Django, Flask & Fastapi</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Professional Skills</h4>
+                            <div class="skill-list">
+                                <span class="skill-tag">Advanced Technical English</span>
+                                <span class="skill-tag">Problem Solving</span>
+                                <span class="skill-tag">Innovation</span>
+                                <span class="skill-tag">Leadership</span>
+                                <span class="skill-tag">Team Collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leadership & Activities -->
+            <div class="section">
+                <div class="section-title">Leadership & Community Impact</div>
+                <div class="activities-grid">
+                    <div>
+                        <div class="activity-category">
+                            <h4>Founder & Community Builder</h4>
+                            <ul class="activity-list">
+                                <li>Founded STEM Club to unite and empower students in technology and problem-solving</li>
+                                <li>Created TechAlliance as a platform for student collaboration and innovation</li>
+                                <li>Lead the Catholic Community with faith, integrity, and compassion</li>
+                            </ul>
+                        </div>
+                        <div class="activity-category">
+                            <h4>Teaching & Mentorship</h4>
+                            <ul class="activity-list">
+                                <li>Volunteer with WithinTech, teaching and inspiring students in technology</li>
+                                <li>Mentor junior developers in coding and problem-solving skills</li>
+                                <li>Share knowledge through workshops and peer-to-peer learning</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="activity-category">
+                            <h4>Humanitarian Work</h4>
+                            <ul class="activity-list">
+                                <li>Led humanitarian group supporting children with disabilities</li>
+                                <li>Organized facilities and care programs to improve lives</li>
+                                <li>Believe in technology's power to create social change</li>
+                            </ul>
+                        </div>
+                        <div class="activity-category">
+                            <h4>Extracurricular Balance</h4>
+                            <ul class="activity-list">
+                                <li>Member of school basketball team, valuing teamwork and strategy</li>
+                                <li>I also excel in Chess</li>
+                                <li>Also sometimes play volleyball and football.</li>
+                                <li>Balance between physical fitness and mental strength</li>
+                                <li>Continuous learning through online courses and practical projects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="section">
+                <div class="section-title">Certifications & Achievements</div>
+                <div class="certification-item">
+                    <p class="certification-name">iLead Completion Certificate</p>
+                    <p class="certification-issuer">Leadership Development Program</p>
+                </div>
+                <div class="certification-item">
+                    <p class="certification-name">Ideation & Prototyping</p>
+                    <p class="certification-issuer">Innovation Methodology Certification</p>
+                </div>
+                <div class="certification-item">
+                    <p class="certification-name">Backend Development Certificate</p>
+                    <p class="certification-issuer">Advanced Backend Technologies</p>
+                </div>
+                <div class="certification-item">
+                    <p class="certification-name">Academic Excellence Awards</p>
+                    <p class="certification-issuer">Consistent top performer from primary through advanced levels</p>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <div class="section-title">Education</div>
+                <div class="education-entry">
+                    <p class="school-name">Rwanda Coding Academy, Nyabihu</p>
+                    <p class="program">Graduate in Software Programming and Embedded Systems</p>
+                    <p class="achievement">Academic Achievement Awards</p>
+                </div>
+                <div class="education-entry">
+                    <p class="school-name">Petit Seminaire Virgo Fidelis</p>
+                    <p class="program">Ordinary Level</p>
+                    <p class="achievement">Academic Achievement Awards</p>
+                </div>
+                <div class="education-entry">
+                    <p class="school-name">Nick Hills Academy (Uganda)</p>
+                    <p class="program">Primary Level</p>
+                    <p class="achievement">Academic Achievement Awards</p>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="section">
+                <div class="section-title">Languages</div>
+                <div class="languages-grid">
+                    <div>
+                        <div class="language-item">
+                            <div class="language-name">English, Kinyarwanda, Kiswahili, Lunyankore, French</div>
+                            <div class="proficiency-bar">
+                                <div class="proficiency-fill" style="width: 95%"></div>
+                            </div>
+                            <div class="proficiency-level">Native / Fluent Proficiency</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="language-item">
+                            <div class="language-name">Chinese (Mandarin)</div>
+                            <div class="proficiency-bar">
+                                <div class="proficiency-fill" style="width: 25%"></div>
+                            </div>
+                            <div class="proficiency-level">Basic Understanding</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePhoto').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('resumeContainer');
+            const options = {
+                margin: 10,
+                filename: 'kayumba_jean_marie_vianney_resume.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(options).from(element).save();
+        }
+    </script>
+</body>
+</html>
